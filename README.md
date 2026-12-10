@@ -38,5 +38,33 @@ values = [1, [2, 3], $(size)]
 python -m pytest -q tests/test_parser.py tests/test_evaluator.py
 ```
 
-Скрипты `run.bat` и `run.sh` предназначены для запуска транслятора,
-который будет реализован на следующем этапе.
+## Запуск транслятора
+
+Из корневого каталога проекта:
+
+```bash
+python -m src.main --input config.txt
+```
+
+В Windows: `run.bat --input config.txt`.
+В Linux: `./run.sh --input config.txt`.
+
+Ключи `-i` и `--input` задают путь к исходному файлу в UTF-8.
+Ключ `--help` показывает справку. Результат выводится в stdout,
+сообщения об ошибках — в stderr. Код завершения: 0 при успехе,
+1 при ошибке чтения или трансляции, 2 при ошибке аргументов.
+
+Модуль `src/translator.py` преобразует вычисленные числа и массивы
+в TOML, а `src/main.py` реализует интерфейс командной строки.
+
+## Проверка трансляции и командной строки
+
+```bash
+python -m pytest -q tests/test_translator.py tests/test_cli.py
+```
+
+Для запуска всех текущих тестов:
+
+```bash
+python -m pytest -q
+```
